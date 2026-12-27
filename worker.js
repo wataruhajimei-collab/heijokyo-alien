@@ -194,20 +194,7 @@ function iconResponse() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/apple-touch-icon.png" || url.pathname === "/apple-touch-icon-precomposed.png") return iconResponse();
-    if (url.pathname === "/map-icon.png") { const bytes = Uint8Array.from(atob(MAP_ICON), c => c.charCodeAt(0)); return new Response(bytes, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } }); }
-    if (url.pathname === "/secret-map") {
-      if (!(await keyOk(url))) return new Response("not found", { status: 404 });
-      return new Response(MAP_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
-    }
-    if (url.pathname === "/api/locations") {
-      if (!(await keyOk(url))) return json({ error: "not found" }, 404);
-      await ensureSchema(env.DB); await ensureLocationColumns(env.DB);
-      const { results } = await env.DB.prepare(
-        "SELECT game, name, score, stage, city, region, country, lat, lon, created_at FROM scores ORDER BY id DESC LIMIT 500"
-      ).all();
-      return json({ rows: results });
-    }
+    if (url.pathname === "/apple-touch-icon.png" || url.pathname === "/apple-touch-icon-precomposed.png") return iconResponse();); }
     if (url.pathname === "/api/scores") {
       if (!env.DB) return json({ error: "DB binding is missing" }, 500);
       if (request.method === "GET") return handleGet(request, env);
