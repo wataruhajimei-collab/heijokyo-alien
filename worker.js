@@ -194,7 +194,7 @@ function iconResponse() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/apple-touch-icon.png" || url.pathname === "/apple-touch-icon-precomposed.png") return iconResponse();); }
+    if (url.pathname === "/apple-touch-icon.png" || url.pathname === "/apple-touch-icon-precomposed.png") return iconResponse();
     if (url.pathname === "/api/scores") {
       if (!env.DB) return json({ error: "DB binding is missing" }, 500);
       if (request.method === "GET") return handleGet(request, env);
